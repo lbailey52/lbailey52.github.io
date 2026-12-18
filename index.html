@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexis Bailey Portfolio</title>
+<meta name="claude:search" content="A minimal, chic personal portfolio website for a software engineer. A full-width photo of a city skyline at dusk with snowy mountains opens the page, with the engineer's name set in light white type over the sky. Below it, tabs switch between selected work, experience, skills and education, and contact. Soft white page in black and grey with dusk-orange accents. Also known as a developer portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, elegant and professional: a new-grad engineer's personal site for recruiters
+   IDEA a postcard from home: the Salt Lake City skyline at dusk is the cover, the work sits in tabbed pages behind it
+   PICTURE the skyline photo full width, name and links in white over its sky, tab bar along its lower edge
+   COLOUR soft white #fbfaf8, near-black ink #141414, grey #707070, hairlines; dusk orange #e8915a from the photo marks the active tab; night is charcoal
+   TYPE Jost 300 display + Inter 300/400 text
+   LAYOUT laptop: photo ~75% of the screen, sticky tabs under it, one 1100px column of content; phone: same order, tabs scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141414);--ink:light-dark(#141414,#f1efea);--soft:light-dark(#707070,#9a9893);--line:light-dark(#e7e5e0,#2a2a28);--link:light-dark(#141414,#f1efea);--dusk:#e8915a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h3{margin:0;font-family:Jost,Futura,"Century Gothic",system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h2{margin:0}
+p{margin:0}
+a{color:var(--link);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color .2s}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--dusk);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(6vw,22px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:clamp(520px,76svh,820px);display:flex;align-items:flex-end;color:#fff;background:#2a2340;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,34,.35) 0%,rgba(18,16,34,0) 30%,rgba(14,12,28,.45) 55%,rgba(10,9,20,.88) 100%),linear-gradient(90deg,rgba(10,9,20,.5) 0%,rgba(10,9,20,0) 60%)}
+.hero .wrap{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(32px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.hero h1{font-size:clamp(52px,10vw,104px);color:#fff}
+.hero .role{margin-top:12px;font-size:15px;color:rgba(255,255,255,.85);letter-spacing:.01em}
+.hero .lede{margin-top:24px;font-size:18px;line-height:1.6;max-width:30em;color:rgba(255,255,255,.92)}
+.hero .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-size:15px}
+.hero .links a{color:#fff;text-decoration-color:rgba(255,255,255,.45);display:inline-flex;align-items:center;min-height:44px}
+.hero .links a:hover{text-decoration-color:#fff}
+.place{font-size:13px;color:rgba(255,255,255,.75);white-space:nowrap}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .lede{font-size:16px}}
+</style>
+<header class="hero" id="top">
+  <img src="img/salt-lake-city.jpg" width="2000" height="1143" alt="Salt Lake City skyline at dusk, with snow-capped mountains behind downtown under a pink and orange sky">
+  <div class="wrap">
+    <div>
+      <h1>Alexis Bailey</h1>
+      <p class="role">Software engineer · B.S. Computer Science, magna cum laude · Salt Lake City</p>
+      <p class="lede">I build backends, ship websites for real businesses, and write the tests and pipelines that keep them working.</p>
+      <div class="links">
+        <a href="mailto:alexis.bailey@me.com">alexis.bailey@me.com</a>
+        <a href="https://github.com/lbailey52">GitHub</a>
+        <a href="https://www.linkedin.com/in/lexi-bailey52/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:clamp(18px,4vw,44px);overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;appearance:none;background:none;border:0;padding:18px 0 16px;min-height:56px;font:400 16px/1 Jost,Futura,system-ui,sans-serif;letter-spacing:.01em;color:var(--soft);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--dusk)}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-work" aria-controls="work" aria-selected="true">Work</button>
+    <button class="tab" role="tab" id="tab-experience" aria-controls="experience" aria-selected="false" tabindex="-1">Experience</button>
+    <button class="tab" role="tab" id="tab-skills" aria-controls="skills" aria-selected="false" tabindex="-1">Skills</button>
+    <button class="tab" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
+  </div>
+</nav>
+
+<style>
+main{padding-block:clamp(40px,6vw,72px) 24px;min-height:60svh}
+.panel[hidden]{display:none}
+.panel>h2{font-size:13px;font-weight:400;color:var(--soft);letter-spacing:.04em;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(9.5em,1fr) minmax(0,2.4fr);gap:4px 48px;padding:28px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.when{color:var(--soft);font-size:14px;white-space:nowrap;padding-top:6px}
+.row h3{font-size:28px}
+.row .sub{color:var(--soft);font-size:14px;margin-top:6px}
+.row p.d{margin-top:12px;max-width:40em}
+.row .tech{margin-top:10px;font-size:13px;color:var(--soft)}
+.row .go{display:inline-flex;min-height:44px;align-items:center;font-size:14px;margin-top:4px}
+.plain p{padding-top:3px}
+.panel h2.gap{margin-top:56px}
+.say{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:300;letter-spacing:-.01em;font-size:clamp(26px,4.2vw,36px);line-height:1.2;max-width:18em}
+.contact .links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px;font-size:15px}
+.contact .links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.when{padding-top:0}}
+</style>
+<main class="wrap">
+
+<section class="panel" id="work" role="tabpanel" aria-labelledby="tab-work">
+  <h2>Selected work</h2>
+  <div class="row">
+    <div class="when">Website</div>
+    <div>
+      <h3>Poked By Brie</h3>
+      <p class="d">The full website for my sister's body piercing studio, built end to end: service menu, online booking, a pre-appointment consent form, a shop for jewelry and aftercare, and FAQ and contact pages.</p>
+      <p class="tech">Next.js · Responsive design · AI-assisted development</p>
+      <a class="go" href="https://pokedbybrie.com">pokedbybrie.com →</a>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Full-stack</div>
+    <div>
+      <h3>Peak Fleet</h3>
+      <p class="sub">Peak Auto Rentals · Contract</p>
+      <p class="d">A live fleet management platform for Turo rental businesses, now with its own booking site. I build features across the backend and front end of this multi-tenant app: database schema, serverless APIs and row-level access rules. I work with the business team to turn their needs into features.</p>
+      <p class="tech">Supabase · PostgreSQL · Row-level security · Serverless APIs · Multi-tenant</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Full-stack app</div>
+    <div>
+      <h3>Personal finance app</h3>
+      <p class="d">A budgeting app for setting budgets, sorting transactions into categories, and charting spending over time. Built as my capstone project.</p>
+      <p class="tech">React · Node.js · Express · MongoDB</p>
+      <a class="go" href="https://github.com/lbailey52">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+  <h2>Experience</h2>
+  <div class="row">
+    <div class="when">2026 – now</div>
+    <div><h3>Software Engineer, contract</h3><p class="sub">Peak Auto Rentals</p>
+    <p class="d">Build features across the backend and front end of Peak Fleet, a multi-tenant fleet management platform for Turo rental businesses.</p></div>
+  </div>
+  <div class="row">
+    <div class="when">Jan – Mar 2026</div>
+    <div><h3>Software Developer Intern</h3><p class="sub">Adobe</p>
+    <p class="d">Moved legacy data workflows off MongoDB with validated API integrations, and cut GitLab CI/CD times by parallelizing tests and using pipeline metrics.</p></div>
+  </div>
+  <div class="row">
+    <div class="when">Sep – Dec 2025</div>
+    <div><h3>QA Engineer Intern</h3><p class="sub">Fullbay</p>
+    <p class="d">Wrote Playwright end-to-end and regression suites and wired them into Harness and GitHub pipelines to run before every release.</p></div>
+  </div>
+  <div class="row">
+    <div class="when">Jun – Aug 2025</div>
+    <div><h3>Mobile Developer Intern</h3><p class="sub">Firefly</p>
+    <p class="d">Built features and accessible UI for a production Android app in Kotlin and Jetpack Compose.</p></div>
+  </div>
+  <h2 class="gap">Education</h2>
+  <div class="row">
+    <div class="when">March 2026</div>
+    <div><h3>B.S. Computer Science</h3><p class="sub">Neumont University · magna cum laude</p></div>
+  </div>
+</section>
+
+<section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+  <h2>Skills</h2>
+  <div class="plain">
+    <div class="row"><div class="when">Languages</div><p>Java, Python, C++, C#, JavaScript, Kotlin, SQL, HTML, CSS</p></div>
+    <div class="row"><div class="when">Backend</div><p>Supabase, PostgreSQL, Node.js, Express, .NET, MongoDB, AWS</p></div>
+    <div class="row"><div class="when">Testing and CI</div><p>Playwright, end-to-end and regression testing, GitLab, GitHub Actions, Harness, Docker</p></div>
+    <div class="row"><div class="when">Front end</div><p>React, Next.js, Jetpack Compose, Figma to code</p></div>
+  </div>
+</section>
+
+<section class="panel contact" id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+  <h2>Contact</h2>
+  <p class="say">I'm looking for full-time roles in backend, full-stack, QA automation or AI infrastructure, remote or in Salt Lake City.</p>
+  <div class="links">
+    <a href="mailto:alexis.bailey@me.com">alexis.bailey@me.com</a>
+    <a href="https://github.com/lbailey52">GitHub</a>
+    <a href="https://www.linkedin.com/in/lexi-bailey52/">LinkedIn</a>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{padding-block:28px 40px;font-size:13px;color:var(--soft)}
+.foot .wrap{border-top:1px solid var(--line);padding-top:20px}
+</style>
+<footer class="foot"><div class="wrap">© 2026 Alexis Bailey · Salt Lake City, Utah</div></footer>
+
+<script>
+{
+  const tabs=[...document.querySelectorAll('.tab')];
+  const ids=tabs.map(t=>t.getAttribute('aria-controls'));
+  const nav=document.querySelector('.tabs');
+  const show=(id,scroll)=>{
+    if(!ids.includes(id)) id='work';
+    tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+    ids.forEach(x=>{document.getElementById(x).hidden=x!==id;});
+    if(scroll){const y=nav.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y)window.scrollTo({top:y});}
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id,true);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);});
+    t.addEventListener('keydown',e=>{
+      let j=null;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){e.preventDefault();tabs[j].focus();tabs[j].click();}
+    });
+  });
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+  show(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
